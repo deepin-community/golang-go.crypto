@@ -1,9 +1,10 @@
 golang-go.crypto (1:0.14.0-1deepin2) unstable; urgency=medium
 
-  * Fix CVE-2026-39829: ssh: reject RSA keys with excessively large
-    moduli and enforce strict limits on DSA key parameters to prevent
-    denial of service via excessive CPU consumption during signature
-    verification.
+  * Fix CVE-2026-39829: ssh: reject RSA keys with moduli larger than
+    16384 bits, validate OpenSSH RSA private key parameters, and enforce
+    strict DSA key parameter limits (160-bit Q, in-range G and Y) to
+    prevent denial of service via excessive CPU consumption during
+    signature verification.
 
  -- lichenggang <lichenggang@uniontech.com>  Wed, 16 Dec 2026 14:10:09 +0800
 
@@ -11,12 +12,12 @@ golang-go.crypto (1:0.14.0-1deepin1) unstable; urgency=medium
 
   * Fix CVE-2025-22869: ssh: limit the size of the internal packet queue
     while waiting for KEX to prevent memory exhaustion.
-  * Fix CVE-2025-47913: verify that RSA public key is odd before
-    performing RSA encryption to prevent panic.
-  * Fix CVE-2025-58181: ssh: close connection on malformed channel data
-    to prevent potential DoS.
-  * Skip DSA-related tests that fail with OpenSSH 9.9p2 which has
-    removed DSA (ssh-dss) support.
+  * Fix CVE-2025-47913: ssh/agent: return an error instead of panicking
+    when receiving unexpected message types in List and SignWithFlags.
+  * Fix CVE-2025-58181: ssh: limit the number of GSSAPI mechanisms in
+    authentication requests to prevent unbounded memory allocation.
+  * Skip DSA-related tests when the local OpenSSH does not support DSA
+    (ssh-dss), which was removed in OpenSSH 9.9p2.
 
  -- deepin-ci-robot <packages@deepin.org>  Mon, 19 May 2026 10:00:00 +0800
 
