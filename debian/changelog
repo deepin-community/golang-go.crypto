@@ -1,3 +1,12 @@
+golang-go.crypto (1:0.14.0-1deepin2) unstable; urgency=medium
+
+  * Fix CVE-2026-39829: ssh: reject RSA keys with excessively large
+    moduli and enforce strict limits on DSA key parameters to prevent
+    denial of service via excessive CPU consumption during signature
+    verification.
+
+ -- lichenggang <lichenggang@uniontech.com>  Wed, 16 Dec 2026 14:10:09 +0800
+
 golang-go.crypto (1:0.14.0-1deepin1) unstable; urgency=medium
 
   * Fix CVE-2025-22869: ssh: limit the size of the internal packet queue
